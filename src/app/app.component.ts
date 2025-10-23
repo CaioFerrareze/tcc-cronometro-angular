@@ -1,12 +1,10 @@
 import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { CronometroInterativoComponent } from './cronometro-interativo/cronometro-interativo.component';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
-  templateUrl: './app.component.html',
-  styleUrl: './app.component.css'
+  standalone: true,
+  imports: [CronometroInterativoComponent],
+  template: `<app-cronometro-interativo></app-cronometro-interativo>`,
 })
-export class AppComponent {
-  title = 'cronometro-angular';
-}
+export class AppComponent {}
