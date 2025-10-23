@@ -6,21 +6,48 @@ import { CommonModule } from '@angular/common'; // ✅ Import necessário
   standalone: true,
   imports: [CommonModule], // ✅ Importando o CommonModule
   template: `
-    <div style="text-align:center; font-family:sans-serif; padding:16px">
+    <div
+      style="
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+        font-family: sans-serif;
+        text-align: center;
+        color: rgba(255, 255, 255, 0.87);
+        background-color: #242424;
+      "
+    >
       <h2>Cronômetro Interativo (Angular)</h2>
 
-      <button (click)="alternarFormato()">Alternar formato ({{ formato }})</button>
-      <button style="margin-left:8px" (click)="adicionarCronometro()">Adicionar Cronômetro</button>
+      <div style="display: flex; gap: 8px; margin-top: 8px">
+        <button (click)="alternarFormato()">Alternar formato ({{ formato }})</button>
+        <button (click)="adicionarCronometro()">Adicionar Cronômetro</button>
+      </div>
 
       <div
-        style="display:flex; flex-wrap:wrap; justify-content:center; gap:16px; margin-top:16px"
+        style="
+          display: flex;
+          flex-wrap: wrap;
+          justify-content: center;
+          gap: 16px;
+          margin-top: 16px;
+        "
       >
         <div
           *ngFor="let cronometro of cronometros; let i = index"
-          style="border:1px solid #ccc; padding:16px; border-radius:8px; width:240px"
+          style="
+            border: 1px solid #ccc;
+            padding: 16px;
+            border-radius: 8px;
+            width: 240px;
+            background-color: #1a1a1a;
+          "
         >
           <h3>{{ formatarTempo(cronometro.tempo) }}</h3>
-          <div style="display:flex; gap:8px; justify-content:center">
+
+          <div style="display: flex; gap: 8px; justify-content: center">
             <button (click)="iniciarPausar(i)">
               {{ cronometro.rodando ? 'Pausar' : 'Iniciar' }}
             </button>
@@ -28,7 +55,7 @@ import { CommonModule } from '@angular/common'; // ✅ Import necessário
             <button (click)="registrarVolta(i)">Volta</button>
           </div>
 
-          <ul style="text-align:left; margin-top:10px">
+          <ul style="text-align: left; margin-top: 10px">
             <li *ngFor="let v of cronometro.voltas; let j = index">
               Volta {{ j + 1 }}: {{ formatarTempo(v) }}
             </li>
@@ -46,8 +73,8 @@ export class CronometroInterativoComponent implements OnDestroy {
     voltas: number[];
     intervalo?: ReturnType<typeof setInterval> | null;
   }[] = [
-    { tempo: 0, rodando: false, voltas: [], intervalo: null },
-  ];
+      { tempo: 0, rodando: false, voltas: [], intervalo: null },
+    ];
 
   alternarFormato() {
     this.formato = this.formato === 'mm:ss' ? 'hh:mm:ss' : 'mm:ss';
